@@ -369,8 +369,8 @@ export async function upEmulatorSession(
         nativeProcess.runtimeHome,
       )
       : undefined);
-    if (init) {
-      const childEnvironment = await createCommandEnvironment(process.env, emulator.environment, initOptions!);
+    if (init && initOptions) {
+      const childEnvironment = await createCommandEnvironment(process.env, emulator.environment, initOptions);
       const exitCode = await runCommand(init.command, init.args ?? [], childEnvironment, options.signal, init.shell ?? false, "stderr");
       if (exitCode !== 0) {
         throwIfAborted(options.signal);

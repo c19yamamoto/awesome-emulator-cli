@@ -83,6 +83,8 @@ test("formats unsupported command scopes and rejects duplicate or missing values
   assert.throws(() => parseCliArgs(["", "--version", "1.2.3"]), /can only be used/);
   assert.throws(() => parseCliArgs(["run", "--port"]), /Missing value/);
   assert.throws(() => parseCliArgs(["run", "--port", "--sdk"]), /Missing value/);
+  assert.throws(() => parseCliArgs(["start", "--backend"]), /Missing value/);
+  assert.throws(() => parseCliArgs(["start", "--backend", "unsupported"]), /--backend must be docker, native, auto/);
   assert.throws(() => parseCliArgs(["up", "--session", "ci-tests", "--init", "--init", "--", "node"]), /only be specified once/);
   assert.throws(() => parseCliArgs(["up", "--session", "ci-tests", "--"]), /accepts child arguments only after --init/);
   assert.throws(() => parseCliArgs(["up", "--session", "ci-tests", "--init"]), /Usage: awesome-emulator up/);

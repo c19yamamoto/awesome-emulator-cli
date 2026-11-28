@@ -33,6 +33,10 @@ function resetState() {
     containerLogs: "",
     healthRequests: [],
     writeHealthCertificate: true,
+    nativeProcessRunning: true,
+    nativeStartError: undefined,
+    nativeSession: undefined,
+    autoNative: false,
   });
 }
 
@@ -138,7 +142,7 @@ mock.module("../dist/emulator-image.js", {
 
 mock.module("../dist/session-store.js", {
   namedExports: {
-    getProcessStartMarker: () => "test",
+    getProcessStartMarker: () => "test-start-marker",
     isSessionOwnerRunning: () => state.ownerRunning,
     readSession: async (_directory, name) => readRecord(name),
     removeSession: async (_directory, name) => {
@@ -149,6 +153,17 @@ mock.module("../dist/session-store.js", {
       if (state.records.has(name)) throw new Error(`Emulator session "${name}" already exists.`);
       state.records.set(name, { schemaVersion: 1, name, state: "starting", containerName, ownerPid: process.pid, ownerStartMarker: "test" });
     },
+    writeStartingNativeSession: async (_directory, name, processId, processStartMarker, runtimeHome) => {
+      const record = state.records.get(name);
+      state.records.set(name, {
+        ...record,
+        schemaVersion: 2,
+        backend: "native",
+        processId,
+        processStartMarker,
+        runtimeHome,
+      });
+    },
     validateSessionName: (name) => {
       if (!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(name)) throw new Error("Invalid session name.");
       return name;
@@ -157,7 +172,6 @@ mock.module("../dist/session-store.js", {
       if (state.writeError) throw state.writeError;
       state.records.set(record.name, record);
     },
-    writeStartingNativeSession: async () => {},
   },
 });
 
@@ -169,6 +183,44 @@ mock.module("../dist/process.js", {
       if (state.abortDuringCommand) state.abortDuringCommand.abort("SIGTERM");
       return state.commandExitCode;
     },
+  },
+});
+
+mock.module("../dist/emulator-backend.js", {
+  namedExports: {
+    resolveEmulatorBackend: (backend) => backend === "native" || backend === "auto" && state.autoNative ? "native" : "docker",
+  },
+});
+
+mock.module("../dist/native-emulator.js", {
+  namedExports: {
+    ensureNativeEmulator: async (version, signal) => {
+      state.calls.push(["ensureNativeEmulator", version, signal]);
+      return "/cache/aws-emulator";
+    },
+    isNativeProcessRunning: () => state.nativeProcessRunning,
+    removeNativeRuntimeHome: async (_directory, runtimeHome) => {
+      state.calls.push(["removeNativeRuntimeHome", runtimeHome]);
+    },
+    startNativeEmulator: async (options, directory) => {
+      state.calls.push(["startNativeEmulator", options, directory]);
+      if (state.nativeStartError) throw state.nativeStartError;
+      const native = state.nativeSession ?? {
+        processId: 7321,
+        processStartMarker: "native-start-1",
+        port: options.port === 0 ? 43210 : options.port,
+        runtimeHome: path.join(directory, ".awesome-emulator-cli-native", "home-test"),
+        stop: async () => { state.calls.push(["stopNative"]); },
+      };
+      await options.onSpawn?.({
+        processId: native.processId,
+        processStartMarker: native.processStartMarker,
+        port: native.port,
+        runtimeHome: native.runtimeHome,
+      });
+      return native;
+    },
+    stopNativeProcess: async (processId, marker) => state.calls.push(["stopNativeProcess", processId, marker]),
   },
 });
 
@@ -241,6 +293,26 @@ test("prepares the selected image and honors cancellation", async () => {
   await assert.rejects(prepareEmulatorImage({ signal: controller.signal }), { name: "AbortError" });
 });
 
+test("prepares and starts the native runtime without Docker", async (t) => {
+  const directory = await makeStateDirectory(t);
+  assert.equal(await prepareEmulatorImage({ backend: "native", version: "1.2.3" }), "/cache/aws-emulator");
+  assert.deepEqual(state.calls[0].slice(0, 2), ["ensureNativeEmulator", "1.2.3"]);
+
+  const emulator = await startEmulator({ backend: "native", stateDirectory: directory, port: 0 });
+  assert.equal(emulator.backend, "native");
+  assert.equal(emulator.port, 43210);
+  assert.equal(emulator.processId, 7321);
+  assert.equal("containerId" in emulator, false);
+  assert.equal(state.calls.some(([kind]) => kind === "startContainer"), false);
+  await emulator.stop();
+  assert.ok(state.calls.some(([kind]) => kind === "stopNative"));
+
+  await assert.rejects(startEmulator({ backend: "native", memory: "1g", stateDirectory: directory }), /--memory is available only with the Docker backend/);
+  state.autoNative = true;
+  const automatic = await startEmulator({ backend: "auto", memory: "1g", stateDirectory: directory });
+  assert.equal(automatic.backend, "docker");
+});
+
 test("starts an emulator with validated options and an idempotent stop", async (t) => {
   const directory = await makeStateDirectory(t);
   const emulator = await startEmulator({ version: "1.0.1", port: 43210, stateDirectory: directory });
@@ -309,6 +381,56 @@ test("starts a persistent session, records it, and returns public session data",
   assert.equal("stop" in session, false);
   assert.equal(state.records.get("ci-tests").state, "running");
   assert.equal(state.records.get("ci-tests").containerPort, 54321);
+});
+
+test("records, executes, and stops native persistent sessions", async (t) => {
+  const directory = await makeStateDirectory(t);
+  const session = await upEmulatorSession("native-session", { backend: "native", stateDirectory: directory, port: 12345 });
+  assert.equal(session.backend, "native");
+  assert.equal(session.name, "native-session");
+  assert.equal("processId" in session, false);
+  const record = state.records.get("native-session");
+  assert.equal(record.schemaVersion, 3);
+  assert.equal(record.processId, 7321);
+  assert.equal(record.processStartMarker, "native-start-1");
+  assert.ok(state.calls.some(([kind]) => kind === "startNativeEmulator"));
+
+  assert.equal(await execEmulatorSession("native-session", "node", ["check.js"], { stateDirectory: directory }), 0);
+  state.nativeProcessRunning = false;
+  await assert.rejects(execEmulatorSession("native-session", "node", [], { stateDirectory: directory }), /is stale/);
+
+  state.records.set("native-session", record);
+  state.nativeProcessRunning = true;
+  await downEmulatorSession("native-session", { stateDirectory: directory });
+  assert.ok(state.calls.some(([kind, processId]) => kind === "stopNativeProcess" && processId === 7321));
+  assert.ok(state.calls.some(([kind, runtimeHome]) => kind === "removeNativeRuntimeHome" && runtimeHome === record.runtimeHome));
+
+  state.ownerRunning = false;
+  state.records.set("starting-native", {
+    schemaVersion: 2,
+    backend: "native",
+    name: "starting-native",
+    state: "starting",
+    containerName: "awesome-emulator-cli-session-test-starting-native",
+    ownerPid: 456,
+    ownerStartMarker: "owner",
+    processId: 789,
+    processStartMarker: "process",
+    runtimeHome: path.join(directory, ".awesome-emulator-cli-native", "home-starting"),
+  });
+  await downEmulatorSession("starting-native", { stateDirectory: directory });
+});
+
+test("cleans native persistent sessions when initialization fails", async (t) => {
+  const directory = await makeStateDirectory(t);
+  state.commandExitCode = 12;
+  await assert.rejects(upEmulatorSession("native-init-fail", {
+    backend: "native",
+    stateDirectory: directory,
+    init: { command: "seed" },
+  }), /initialization command failed with exit code 12/);
+  assert.ok(state.calls.some(([kind]) => kind === "stopNative"));
+  assert.ok(state.calls.some(([kind, name]) => kind === "removeSession" && name === "native-init-fail"));
 });
 
 test("validates and initializes persistent sessions with child environment settings", async (t) => {

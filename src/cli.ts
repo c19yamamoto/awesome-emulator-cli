@@ -57,7 +57,7 @@ export async function runCli(argv: string[], signal: AbortSignal): Promise<numbe
   if (parsed.command === "up") {
     const [initCommand, ...initArgs] = parsed.commandArgs;
     const session = await upEmulatorSession(parsed.options.session!, {
-      backend: parsed.options.backend,
+      ...(parsed.options.backend ? { backend: parsed.options.backend } : {}),
       version: parsed.options.version,
       port: parsed.options.port,
       telemetry: parsed.options.telemetry,
@@ -98,14 +98,18 @@ export async function runCli(argv: string[], signal: AbortSignal): Promise<numbe
   }
 
   if (parsed.command === "prepare") {
-    const runtime = await prepareEmulatorImage({ backend: parsed.options.backend, version: parsed.options.version, signal });
+    const runtime = await prepareEmulatorImage({
+      ...(parsed.options.backend ? { backend: parsed.options.backend } : {}),
+      version: parsed.options.version,
+      signal,
+    });
     console.log(`AWS Emulator runtime is ready: ${runtime}`);
     return 0;
   }
 
   if (parsed.command === "start") {
     const emulator = await startEmulator({
-      backend: parsed.options.backend,
+      ...(parsed.options.backend ? { backend: parsed.options.backend } : {}),
       version: parsed.options.version,
       port: parsed.options.port,
       telemetry: parsed.options.telemetry,

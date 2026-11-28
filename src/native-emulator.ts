@@ -56,7 +56,7 @@ type CachedPackageManifest = {
 
 type ProcessResult = { code: number | null; stdout: string; stderr: string };
 
-function packageArchitecture(architecture = process.arch): { deb: string; rpm: string } {
+export function packageArchitecture(architecture = process.arch): { deb: string; rpm: string } {
   if (architecture === "x64") return { deb: "amd64", rpm: "x86_64" };
   if (architecture === "arm64") return { deb: "arm64", rpm: "aarch64" };
   throw new Error("AWS Emulator is not available for this architecture: " + architecture + ".");
@@ -344,7 +344,7 @@ export async function ensureNativeEmulator(version: string, signal?: AbortSignal
       await verifyPackage(packageFile, signatureFile, keyFile, gnupgHome, signal);
       await extractPackage(packageFile, format, root, signal);
       const executable = await locateExecutable(root);
-      const relativeExecutable = path.relative(root, executable);
+      const relativeExecutable = path.relative(await realpath(root), executable);
       const manifest: CachedPackageManifest = {
         version,
         architecture: packageArch,
