@@ -10,6 +10,9 @@ import {
   resolveEmulatorBackend,
 } from "../dist/emulator-backend.js";
 
+// Windows does not preserve POSIX execute bits for these Linux package-tool fixtures.
+const linuxExecutableTest = process.platform === "win32" ? test.skip : test;
+
 function makeTools(t, tools = {}) {
   const directory = mkdtempSync(path.join(os.tmpdir(), "awesome-emulator-tools-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
@@ -21,7 +24,7 @@ function makeTools(t, tools = {}) {
   return directory;
 }
 
-test("selects deb or rpm tooling and ignores non-executable commands", (t) => {
+linuxExecutableTest("selects deb or rpm tooling and ignores non-executable commands", (t) => {
   const empty = makeTools(t);
   assert.equal(getNativePackageFormat(empty), undefined);
 

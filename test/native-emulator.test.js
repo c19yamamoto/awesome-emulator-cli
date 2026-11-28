@@ -9,6 +9,9 @@ import { mock, test } from "node:test";
 const SIGNING_FINGERPRINT = "98BCF336A3BE53B734E967C52E5BF49BD940F624";
 const state = {};
 
+// Native package fixtures model Linux execute permissions, which Windows filesystems do not preserve.
+const linuxNativeFilesystemTest = process.platform === "win32" ? test.skip : test;
+
 function resetState() {
   Object.assign(state, {
     format: "deb",
@@ -351,7 +354,7 @@ test.afterEach(() => {
   process.kill = state.originalProcessKill;
 });
 
-test("downloads, verifies, extracts, caches, and reuses a native package", async (t) => {
+linuxNativeFilesystemTest("downloads, verifies, extracts, caches, and reuses a native package", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   globalThis.fetch = async () => new Response("signed package asset");
@@ -366,7 +369,7 @@ test("downloads, verifies, extracts, caches, and reuses a native package", async
   assert.deepEqual(fetched, []);
 });
 
-test("rebuilds a cache with mismatched metadata and removes failed staging data", async (t) => {
+linuxNativeFilesystemTest("rebuilds a cache with mismatched metadata and removes failed staging data", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   const architecture = process.arch === "arm64" ? "arm64" : "amd64";
@@ -380,7 +383,7 @@ test("rebuilds a cache with mismatched metadata and removes failed staging data"
   assert.equal(existsSync(path.join(cache, "packages", "1.2.3", `deb-${architecture}.lock`)), false);
 });
 
-test("rejects unsafe cache manifests and rebuilds caches with invalid executables", async (t) => {
+linuxNativeFilesystemTest("rejects unsafe cache manifests and rebuilds caches with invalid executables", async (t) => {
   const invalidations = [
     (manifest) => { manifest.version = "another-version"; },
     (manifest) => { manifest.architecture = "another-architecture"; },
@@ -418,7 +421,7 @@ test("rejects unsafe cache manifests and rebuilds caches with invalid executable
   }
 });
 
-test("captures large command output, uses stdout diagnostics, and handles spawn errors and aborts", async (t) => {
+linuxNativeFilesystemTest("captures large command output, uses stdout diagnostics, and handles spawn errors and aborts", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   globalThis.fetch = async () => new Response("signed package asset");
@@ -467,7 +470,7 @@ test("captures large command output, uses stdout diagnostics, and handles spawn 
   await assert.rejects(ensureNativeEmulator("1.3.8", raceController.signal), { name: "AbortError" });
 });
 
-test("rejects unavailable assets, untrusted keys, invalid signatures, and packages without an executable", async (t) => {
+linuxNativeFilesystemTest("rejects unavailable assets, untrusted keys, invalid signatures, and packages without an executable", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   globalThis.fetch = async () => new Response(null, { status: 503 });
@@ -490,7 +493,7 @@ test("rejects unavailable assets, untrusted keys, invalid signatures, and packag
   assert.match(await ensureNativeEmulator("1.2.3"), /usr\/bin\/aws-emulator$/);
 });
 
-test("uses the XDG cache fallback and removes stale preparation locks and staging directories", async (t) => {
+linuxNativeFilesystemTest("uses the XDG cache fallback and removes stale preparation locks and staging directories", async (t) => {
   const cacheHome = temporaryDirectory(t);
   const originalXdg = process.env.XDG_CACHE_HOME;
   delete process.env.AWS_EMULATOR_CACHE_DIR;
@@ -526,7 +529,7 @@ test("uses the XDG cache fallback and removes stale preparation locks and stagin
   assert.equal(existsSync(path.join(activeParent, `deb-${packageArchitecture}.lock`)), true);
 });
 
-test("recovers invalid, expired, and unreadable cache locks", async (t) => {
+linuxNativeFilesystemTest("recovers invalid, expired, and unreadable cache locks", async (t) => {
   const packageArchitecture = process.arch === "arm64" ? "arm64" : "amd64";
   globalThis.fetch = async () => new Response("signed package asset");
 
@@ -564,7 +567,7 @@ test("recovers invalid, expired, and unreadable cache locks", async (t) => {
   await assert.rejects(ensureNativeEmulator("1.4.3", controller.signal), { name: "AbortError" });
 });
 
-test("supports RPM extraction and reports converter and extractor failures", async (t) => {
+linuxNativeFilesystemTest("supports RPM extraction and reports converter and extractor failures", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   state.format = "rpm";
@@ -614,7 +617,7 @@ test("honors cancellation and missing package tools before downloading", async (
   assert.equal(state.spawnCalls.length, 0);
 });
 
-test("starts a native process, reports its identity, and removes its isolated runtime home", async (t) => {
+linuxNativeFilesystemTest("starts a native process, reports its identity, and removes its isolated runtime home", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   seedCache(cache);
@@ -659,7 +662,7 @@ test("starts a native process, reports its identity, and removes its isolated ru
   await emulator.stop();
 });
 
-test("cleans runtime state after startup failures and refuses unsafe runtime paths", async (t) => {
+linuxNativeFilesystemTest("cleans runtime state after startup failures and refuses unsafe runtime paths", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   seedCache(cache);
@@ -689,7 +692,7 @@ test("cleans runtime state after startup failures and refuses unsafe runtime pat
   }, stateDirectory), /Could not identify the AWS Emulator process/);
 });
 
-test("reserves a port when requested and handles health, spawn, exit, and abort failures", async (t) => {
+linuxNativeFilesystemTest("reserves a port when requested and handles health, spawn, exit, and abort failures", async (t) => {
   const cache = temporaryDirectory(t);
   process.env.AWS_EMULATOR_CACHE_DIR = cache;
   seedCache(cache);
