@@ -15,18 +15,19 @@
     "awesome-emulator": "./bin/awesome-emulator.js"
   },
   "scripts": {
-    "prebuild": "node scripts/clean-dist.js",
+    "prebuild": "node scripts/clean-dist.ts",
     "build": "tsc -p tsconfig.json",
     "build:coverage-tools": "tsc -p tsconfig.coverage.json",
     "test": "npm run build && npm run test:unit",
-    "test:unit": "npm run build:coverage-tools && node --experimental-test-module-mocks --test",
-    "test:integration": "node --test test/integration.test.js",
+    "test:unit": "npm run typecheck && node --experimental-test-module-mocks --test",
+    "test:integration": "npm run typecheck && node --test test/integration.test.ts",
+    "typecheck": "tsc -p tsconfig.checks.json",
     "coverage": "npm run build && npm run build:coverage-tools && node .coverage-tools/scripts/coverage/run-coverage.js",
     "prepare": "npm run build",
-    "check:release-version": "node scripts/check-release-version.js"
+    "check:release-version": "node scripts/check-release-version.ts"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18.0"
   },
   "files": [
     "bin/",

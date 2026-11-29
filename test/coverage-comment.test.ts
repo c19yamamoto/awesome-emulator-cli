@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findCoverageComment, formatCoverageComment, publishCoverageComment } from "../.coverage-tools/scripts/coverage/publish-coverage-comment.js";
+import { findCoverageComment, formatCoverageComment, publishCoverageComment } from "../scripts/coverage/publish-coverage-comment.ts";
 
 test("formats a coverage comment and prevents mention notifications", () => {
   const body = formatCoverageComment("## Coverage report\n\n@maintainer", "success");

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import type { DockerRunner } from "../dist/docker.js";
 import { createRetryableStop, startContainer, stopContainer, withEmulator } from "../dist/container-lifecycle.js";
 import { throwIfAborted } from "../dist/docker.js";
 import { runCommand } from "../dist/process.js";
@@ -17,8 +18,8 @@ test("stops the emulator when a child command exits unsuccessfully", async () =>
 
 test("cleans up a partially started container when startup is interrupted", async () => {
   const controller = new AbortController();
-  const dockerCalls = [];
-  const runDocker = async (args, options = {}) => {
+  const dockerCalls: string[][] = [];
+  const runDocker: DockerRunner = async (args, options = {}) => {
     dockerCalls.push(args);
     if (args[0] === "run") {
       assert.equal(options.signal, controller.signal);
@@ -41,7 +42,7 @@ test("cleans up a partially started container when startup is interrupted", asyn
 
 test("reports failed container removal and allows stop to be retried", async () => {
   let removeCalls = 0;
-  const runDocker = async (args) => {
+  const runDocker: DockerRunner = async (args) => {
     if (args[0] === "stop") return "";
     removeCalls += 1;
     if (removeCalls === 1) throw new Error("Docker daemon is unavailable");

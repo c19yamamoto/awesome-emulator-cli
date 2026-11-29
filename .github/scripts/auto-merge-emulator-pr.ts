@@ -1,15 +1,27 @@
 import { readFileSync } from "node:fs";
 
-const pullRequest = JSON.parse(readFileSync(0, "utf8"));
+type PullRequest = {
+  author?: { login?: string | null } | null;
+  baseRefName: string;
+  body?: string | null;
+  commits?: Array<{ messageHeadline: string }>;
+  files?: Array<{ path: string }>;
+  headRefName: string;
+  isCrossRepository: boolean;
+  isDraft: boolean;
+  title: string;
+};
+
+const pullRequest = JSON.parse(readFileSync(0, "utf8")) as PullRequest;
 const versionPattern = String.raw`\d+\.\d+\.\d+`;
 const trustedPullRequestAuthor = process.env.TRUSTED_PR_AUTHOR?.toLowerCase();
 
-function hasExactFiles(expectedFiles) {
+function hasExactFiles(expectedFiles: string[]): boolean {
   const actualFiles = pullRequest.files?.map(({ path }) => path).sort();
   return JSON.stringify(actualFiles) === JSON.stringify([...expectedFiles].sort());
 }
 
-function isSingleCommitWithHeadline(headline) {
+function isSingleCommitWithHeadline(headline: string): boolean {
   return pullRequest.commits?.length === 1
     && pullRequest.commits[0].messageHeadline === headline;
 }
@@ -47,16 +59,16 @@ function isEmulatorOnlyRelease() {
   const sectionLines = body
     .slice(sectionStart, sectionEnd)
     .split(/\r?\n/)
-    .map((line) => line.trim())
+    .map((line: string) => line.trim())
     .filter(Boolean);
   if (sectionLines.length !== 3) return false;
 
   const [heading, category, entry] = sectionLines;
-  const headingPattern = new RegExp(`^## \\[${titleMatch[1]}\\]\\([^)]*\\) \\(\\d{4}-\\d{2}-\\d{2}\\)$`);
+  const headingPattern = new RegExp(`^## \\[${titleMatch[1]!}\\]\\([^)]*\\) \\(\\d{4}-\\d{2}-\\d{2}\\)$`);
   const entryPattern = /^\* \*\*emulator-version:\*\* update AWS Emulator to v\d+\.\d+\.\d+(?: \(.*\))?$/;
-  return headingPattern.test(heading)
+  return headingPattern.test(heading!)
     && category === "### Maintenance"
-    && entryPattern.test(entry);
+    && entryPattern.test(entry!);
 }
 
 const eligible = pullRequest.baseRefName === "main"

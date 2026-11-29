@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { updateEmulatorVersion } from "../scripts/update-emulator-version.js";
+import { updateEmulatorVersion } from "../scripts/update-emulator-version.ts";
 
 async function createFixture({ currentVersion = "1.2.3" } = {}) {
   const directory = await mkdtemp(join(tmpdir(), "aws-emulator-version-test-"));
@@ -13,7 +13,7 @@ async function createFixture({ currentVersion = "1.2.3" } = {}) {
   return { directory, optionsFile, outputFile };
 }
 
-function mockResponse(tagName, status = 200) {
+function mockResponse(tagName: string, status = 200) {
   return {
     ok: status >= 200 && status < 300,
     status,
@@ -25,12 +25,12 @@ function mockResponse(tagName, status = 200) {
 
 test("updates the default version and outputs the upstream version", async () => {
   const fixture = await createFixture({ currentVersion: "1.2.3" });
-  let request;
+  let request: { input: RequestInfo | URL; init?: RequestInit } | undefined;
 
   try {
     const result = await updateEmulatorVersion({
-      fetchImpl: async (...args) => {
-        request = args;
+      fetchImpl: async (input, init) => {
+        request = { input, init };
         return mockResponse("v1.3.0");
       },
       ...fixture,
@@ -41,7 +41,8 @@ test("updates the default version and outputs the upstream version", async () =>
     assert.deepEqual(result, { updated: true, version: "1.3.0" });
     assert.equal(await readFile(fixture.optionsFile, "utf8"), 'export const DEFAULT_VERSION = "1.3.0";\n');
     assert.equal(await readFile(fixture.outputFile, "utf8"), "updated=true\nversion=1.3.0\n");
-    assert.equal(request[1].headers.Authorization, "Bearer test-token");
+    assert.ok(request);
+    assert.equal(new Headers(request.init?.headers).get("Authorization"), "Bearer test-token");
   } finally {
     await rm(fixture.directory, { recursive: true, force: true });
   }

@@ -3,6 +3,7 @@ import { mkdtemp, rm, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import type { DockerOptions, DockerRunner } from "../dist/docker.js";
 import {
   formatPortBinding,
   getPublishedPort,
@@ -16,8 +17,8 @@ test("publishes a Docker-selected host port on loopback for port zero", () => {
 });
 
 test("reads and validates Docker's published host port", async () => {
-  const calls = [];
-  const runDocker = async (args, options) => {
+  const calls: Array<{ args: string[]; options?: DockerOptions }> = [];
+  const runDocker: DockerRunner = async (args, options) => {
     calls.push({ args, options });
     return "54321";
   };
