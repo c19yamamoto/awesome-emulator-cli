@@ -10,7 +10,7 @@ This is an independent project and is not affiliated with or endorsed by Amazon 
 
 ## Requirements
 
-- Node.js 22 or later
+- Node.js 22.18 or later
 - x86_64/amd64 or ARM64/aarch64
 - Docker Engine or Docker Desktop for the Docker backend
 - Linux with glibc 2.17 or later, GnuPG, and package extraction tools for the native backend

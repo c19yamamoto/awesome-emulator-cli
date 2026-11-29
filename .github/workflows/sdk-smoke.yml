@@ -39,7 +39,7 @@ jobs:
 
       - id: emulator-image
         name: Resolve emulator image tag
-        run: echo "tag=$(node scripts/resolve-emulator-image-tag.js)" >> "$GITHUB_OUTPUT"
+        run: echo "tag=$(node scripts/resolve-emulator-image-tag.ts)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache@v6.1.0
         id: emulator-image-cache
@@ -154,7 +154,7 @@ jobs:
 
       - id: emulator-image
         name: Resolve emulator image tag
-        run: echo "tag=$(node scripts/resolve-emulator-image-tag.js)" >> "$GITHUB_OUTPUT"
+        run: echo "tag=$(node scripts/resolve-emulator-image-tag.ts)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache@v6.1.0
         id: emulator-image-cache

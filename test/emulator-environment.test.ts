@@ -123,7 +123,7 @@ test("filters case-insensitive AWS and Java environment names on Windows", () =>
   assert.equal(child.aws_endpoint_url_sts, undefined);
   assert.equal(child.java_tool_options, undefined);
   assert.equal(child.ssl_cert_file, undefined);
-  assert.match(child.JAVA_TOOL_OPTIONS, /^-Xmx1g /);
+  assert.match(child.JAVA_TOOL_OPTIONS!, /^-Xmx1g /);
   assert.equal(child.SSL_CERT_FILE, emulator.caFile);
   assert.equal(child.AWS_ENDPOINT_URL, emulator.endpointUrl);
 });
@@ -176,9 +176,9 @@ test("adds the emulator truststore when only its type is configured", () => {
     JDK_JAVA_OPTIONS: "-Xmx1g -Djavax.net.ssl.trustStoreType=PKCS12",
   }, emulator.environment, { sdks: ["java-v2"] });
 
-  assert.match(child.JAVA_TOOL_OPTIONS, /-Djavax\.net\.ssl\.trustStore=.*truststore\.p12/);
+  assert.match(child.JAVA_TOOL_OPTIONS!, /-Djavax\.net\.ssl\.trustStore=.*truststore\.p12/);
   assert.equal(child.JDK_JAVA_OPTIONS, "-Xmx1g -Djavax.net.ssl.trustStoreType=PKCS12");
-  assert.doesNotMatch(child.JAVA_TOOL_OPTIONS, /trustStoreType=PKCS12/);
+  assert.doesNotMatch(child.JAVA_TOOL_OPTIONS!, /trustStoreType=PKCS12/);
 });
 
 test("rejects an incompatible Java truststore type without a custom truststore", () => {
@@ -221,8 +221,8 @@ test("keeps build-tool JVM options in their own variables", () => {
   const child = createChildEnvironment({ MAVEN_OPTS: mavenOptions }, emulator.environment, { sdks: ["java-v2"] });
 
   assert.equal(child.MAVEN_OPTS, mavenOptions);
-  assert.match(child.JAVA_TOOL_OPTIONS, /truststore\.p12/);
-  assert.doesNotMatch(child.JAVA_TOOL_OPTIONS, /maven-truststore|Xmx1g/);
+  assert.match(child.JAVA_TOOL_OPTIONS!, /truststore\.p12/);
+  assert.doesNotMatch(child.JAVA_TOOL_OPTIONS!, /maven-truststore|Xmx1g/);
 });
 
 test("rejects an incompatible truststore type from build-tool options", () => {
@@ -233,7 +233,7 @@ test("rejects an incompatible truststore type from build-tool options", () => {
 });
 
 test("sets SSL_CERT_FILE only for Rust or .NET and combines SDK selections", () => {
-  for (const sdk of ["rust", "dotnet"]) {
+  for (const sdk of ["rust", "dotnet"] as const) {
     const child = createChildEnvironment({}, emulator.environment, { sdks: [sdk] });
     assert.equal(child.SSL_CERT_FILE, emulator.caFile);
     assert.equal(child.JAVA_TOOL_OPTIONS, undefined);
@@ -241,7 +241,7 @@ test("sets SSL_CERT_FILE only for Rust or .NET and combines SDK selections", () 
 
   const combined = createChildEnvironment({}, emulator.environment, { sdks: ["java-v2", "rust"] });
   assert.equal(combined.SSL_CERT_FILE, emulator.caFile);
-  assert.match(combined.JAVA_TOOL_OPTIONS, /truststore\.p12/);
+  assert.match(combined.JAVA_TOOL_OPTIONS!, /truststore\.p12/);
 });
 
 test("normalizes SDK selections and rejects unsupported names", () => {

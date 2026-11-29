@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-const scriptPath = fileURLToPath(new URL("../scripts/check-release-version.js", import.meta.url));
+const scriptPath = fileURLToPath(new URL("../scripts/check-release-version.ts", import.meta.url));
 const packageJson = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 
 test("release version check accepts a tag matching package.json", () => {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { enumerateReachableCombinations } from "../.coverage-tools/scripts/coverage/condition-logic.js";
+import { enumerateReachableCombinations } from "../scripts/coverage/condition-logic.ts";
 
 function condition(index) {
   return { type: "condition", index };

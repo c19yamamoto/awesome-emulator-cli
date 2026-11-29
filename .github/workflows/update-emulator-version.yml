@@ -17,9 +17,12 @@ jobs:
         with:
           ref: main
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 26
       - name: Check the latest upstream release
         id: update
-        run: node scripts/update-emulator-version.js
+        run: node scripts/update-emulator-version.ts
       - name: Open or refresh a pull request
         if: steps.update.outputs.updated == 'true'
         env:
