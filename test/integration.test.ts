@@ -11,7 +11,7 @@ import { downEmulatorSession, execEmulatorSession, startEmulator, upEmulatorSess
 
 const enabled = process.env.AWS_EMULATOR_INTEGRATION_TESTS === "1";
 
-function getHealth(url, ca) {
+function getHealth(url: string, ca: Buffer): Promise<{ statusCode: number | undefined; body: string }> {
   return new Promise((resolve, reject) => {
     const request = https.get(url, { ca, timeout: 3000 }, (response) => {
       let body = "";
