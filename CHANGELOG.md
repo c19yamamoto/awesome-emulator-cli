@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.4](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.3...v0.7.4) (2026-12-01)
+
+
+### Maintenance
+
+* **deps-dev:** bump cross-spawn from 7.0.6 to 7.1.2 ([#124](https://github.com/c19yamamoto/awesome-emulator-cli/issues/124)) ([cce9578](https://github.com/c19yamamoto/awesome-emulator-cli/commit/cce957817c835e45025a898d0f80718c0629285d))
+
 ## [0.7.3](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.2...v0.7.3) (2026-12-01)
 
 
