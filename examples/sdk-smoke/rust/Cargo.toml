@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-aws-config = "=1.13.3"
+aws-config = "=1.13.4"
 # Use the current HTTPS client and keep aws-sdk-sts's legacy Rustls connector disabled.
-aws-sdk-sts = { version = "=1.129.0", default-features = false, features = ["sigv4a", "default-https-client", "rt-tokio"] }
+aws-sdk-sts = { version = "=1.130.0", default-features = false, features = ["sigv4a", "default-https-client", "rt-tokio"] }
 tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread"] }
