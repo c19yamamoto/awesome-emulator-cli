@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.8](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.7...v0.7.8) (2026-12-06)
+
+
+### Maintenance
+
+* **deps-dev:** bump @babel/parser from 8.1.3 to 8.1.5 in the all-npm group ([#134](https://github.com/c19yamamoto/awesome-emulator-cli/issues/134)) ([0e80eca](https://github.com/c19yamamoto/awesome-emulator-cli/commit/0e80eca88514c2955412094a048bb033172da36f))
+* **deps:** bump @aws-sdk/client-sts from 3.1178.0 to 3.1184.0 in /examples/sdk-smoke/javascript in the all-sdk-smoke-npm group ([#136](https://github.com/c19yamamoto/awesome-emulator-cli/issues/136)) ([2277764](https://github.com/c19yamamoto/awesome-emulator-cli/commit/2277764d48e6baf19a9bb7540084ec2d3d002d73))
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 in the all-github-actions group ([#137](https://github.com/c19yamamoto/awesome-emulator-cli/issues/137)) ([8336391](https://github.com/c19yamamoto/awesome-emulator-cli/commit/83363915388248a90703d201f6be43dd2114bd69))
+* **deps:** bump boto3 from 1.44.12 to 1.44.18 in /examples/sdk-smoke/python in the all-sdk-smoke-pip group ([#135](https://github.com/c19yamamoto/awesome-emulator-cli/issues/135)) ([1973468](https://github.com/c19yamamoto/awesome-emulator-cli/commit/19734685f08bac2dbf412e68d84bdc9338498a3f))
+* **deps:** bump software.amazon.awssdk:bom from 2.59.10 to 2.59.16 in /examples/sdk-smoke/java in the all-sdk-smoke-maven group ([#132](https://github.com/c19yamamoto/awesome-emulator-cli/issues/132)) ([c53e929](https://github.com/c19yamamoto/awesome-emulator-cli/commit/c53e929949de2eb63994da15ace848aa63c1adcb))
+* **deps:** bump the all-sdk-smoke-cargo group in /examples/sdk-smoke/rust with 2 updates ([#133](https://github.com/c19yamamoto/awesome-emulator-cli/issues/133)) ([a56ef97](https://github.com/c19yamamoto/awesome-emulator-cli/commit/a56ef9721b7bb9e9acbbd6e3ddd0780241b3528a))
+* **deps:** bump the all-sdk-smoke-gomod group in /examples/sdk-smoke/go with 2 updates ([#139](https://github.com/c19yamamoto/awesome-emulator-cli/issues/139)) ([61f203b](https://github.com/c19yamamoto/awesome-emulator-cli/commit/61f203b46930e9d4c002633a557510cb28a47503))
+* **dev-deps:** bump all-sdk-smoke-nuget group ([#138](https://github.com/c19yamamoto/awesome-emulator-cli/issues/138)) ([55a7e98](https://github.com/c19yamamoto/awesome-emulator-cli/commit/55a7e9866ca0189498a3e8735945d157eeb5e2ee))
+
 ## [0.7.7](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.6...v0.7.7) (2026-12-05)
 
 
