@@ -81,7 +81,7 @@ export function resolveEmulatorStateDirectory(
   );
 }
 
-export const DEFAULT_VERSION = "1.0.1108";
+export const DEFAULT_VERSION = "1.0.1111";
 
 function normalizeVersion(value: string | undefined, environment: NodeJS.ProcessEnv): string {
   const version = value ?? environment.AWS_EMULATOR_VERSION ?? DEFAULT_VERSION;
