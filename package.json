@@ -1,6 +1,6 @@
 {
   "name": "awesome-emulator-cli",
-  "version": "0.7.10",
+  "version": "0.7.11",
   "description": "Run tests for AWS SDKs in any language; the CLI manages AWS Emulator in Docker or natively on Linux.",
   "type": "module",
   "main": "./dist/index.js",
