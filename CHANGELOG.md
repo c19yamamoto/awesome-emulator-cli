@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.7.12](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.11...v0.7.12) (2026-12-10)
+
+
+### Bug Fixes
+
+* **ci:** queue eligible bot PR auto-merges from producer workflows ([#147](https://github.com/c19yamamoto/awesome-emulator-cli/issues/147)) ([b5a3131](https://github.com/c19yamamoto/awesome-emulator-cli/commit/b5a3131860741b8af2951c007689f7e8fc0e1977))
+* **ci:** use supported PR selectors for auto-merge ([#150](https://github.com/c19yamamoto/awesome-emulator-cli/issues/150)) ([81188a0](https://github.com/c19yamamoto/awesome-emulator-cli/commit/81188a0d4fd49c39108f117f2313e5e89e8f4450))
+
+
+### Maintenance
+
+* **emulator-version:** update AWS Emulator to v1.0.1172 ([#149](https://github.com/c19yamamoto/awesome-emulator-cli/issues/149)) ([ece4d25](https://github.com/c19yamamoto/awesome-emulator-cli/commit/ece4d25d73dc70cb82206b23ccd45ec60c174da8))
+
 ## [0.7.11](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.10...v0.7.11) (2026-12-09)
 
 
