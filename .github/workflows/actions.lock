@@ -3,9 +3,6 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
-    '.github/workflows/auto-merge-emulator-updates.yml':
-        - 'actions/checkout@v7.0.1'
-        - 'actions/setup-node@v7.2.0'
     '.github/workflows/ci.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -19,6 +16,8 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.2.0'
     '.github/workflows/release-please.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/setup-node@v7.2.0'
         - 'googleapis/release-please-action@v5.0.0'
     '.github/workflows/sdk-smoke.yml':
         - 'actions-rust-lang/setup-rust-toolchain@v2.0.1'
