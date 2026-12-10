@@ -4,9 +4,10 @@ type PullRequest = {
   author?: { login?: string | null } | null;
   baseRefName: string;
   body?: string | null;
-  commits?: Array<{ messageHeadline: string }>;
+  commits?: Array<{ messageHeadline: string; oid: string }>;
   files?: Array<{ path: string }>;
   headRefName: string;
+  headRefOid: string;
   isCrossRepository: boolean;
   isDraft: boolean;
   title: string;
@@ -22,8 +23,11 @@ function hasExactFiles(expectedFiles: string[]): boolean {
 }
 
 function isSingleCommitWithHeadline(headline: string): boolean {
+  const commit = pullRequest.commits?.[0];
   return pullRequest.commits?.length === 1
-    && pullRequest.commits[0].messageHeadline === headline;
+    && commit !== undefined
+    && commit.messageHeadline === headline
+    && commit.oid === pullRequest.headRefOid;
 }
 
 function isEmulatorVersionUpdate() {

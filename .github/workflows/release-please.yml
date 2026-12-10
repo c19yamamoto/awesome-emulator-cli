@@ -13,8 +13,31 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+
       - uses: googleapis/release-please-action@v5.0.0
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+      - name: Request auto-merge for an emulator-only release PR
+        env:
+          BRANCH: release-please--branches--main--components--awesome-emulator-cli
+          GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+        run: |
+          pr_number="$(gh pr list --state open --base main --head "$GITHUB_REPOSITORY_OWNER:$BRANCH" --json number --jq '.[0].number // empty')"
+          if [ -z "$pr_number" ]; then
+            echo "No open Release Please PR found."
+            exit 0
+          fi
+
+          PR_NUMBER="$pr_number" REPOSITORY="$GITHUB_REPOSITORY" \
+            bash .github/scripts/request-emulator-pr-auto-merge.sh
