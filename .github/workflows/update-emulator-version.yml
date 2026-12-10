@@ -39,18 +39,17 @@ jobs:
           git push --force origin "HEAD:refs/heads/$BRANCH"
 
           body="Updates the wrapper's default AWS Emulator version to v$VERSION."
-          pr_number="$(gh pr list --state open --head "$GITHUB_REPOSITORY_OWNER:$BRANCH" --json number --jq '.[0].number // empty')"
-          if [ -n "$pr_number" ]; then
-            gh pr edit "$pr_number" --title "$title" --body "$body"
+          pr_selector="$(gh pr list --state open --head "$BRANCH" --json number --jq '.[0].number // empty')"
+          if [ -n "$pr_selector" ]; then
+            gh pr edit "$pr_selector" --title "$title" --body "$body"
           else
-            gh pr create --base main --head "$BRANCH" --title "$title" --body "$body"
-            pr_number="$(gh pr list --state open --head "$GITHUB_REPOSITORY_OWNER:$BRANCH" --json number --jq '.[0].number // empty')"
+            pr_selector="$(gh pr create --base main --head "$BRANCH" --title "$title" --body "$body")"
           fi
 
-          if [ -z "$pr_number" ]; then
-            echo "No open emulator update PR found after creating or updating it."
+          if [ -z "$pr_selector" ]; then
+            echo "No emulator update PR selector available after creating or updating it."
             exit 0
           fi
 
-          PR_NUMBER="$pr_number" REPOSITORY="$GITHUB_REPOSITORY" \
+          PR_SELECTOR="$pr_selector" REPOSITORY="$GITHUB_REPOSITORY" \
             bash .github/scripts/request-emulator-pr-auto-merge.sh
