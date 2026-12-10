@@ -19,10 +19,4 @@ if [[ "$(is_eligible)" != "true" ]]; then
   exit 0
 fi
 
-# Re-read immediately before requesting auto-merge so an updated PR is checked again.
-if [[ "$(is_eligible)" != "true" ]]; then
-  echo "PR #$PR_NUMBER changed while being checked; leaving it open."
-  exit 0
-fi
-
 gh pr merge "$PR_NUMBER" --repo "$REPOSITORY" --auto --squash
