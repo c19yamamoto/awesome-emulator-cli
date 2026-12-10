@@ -33,11 +33,11 @@ jobs:
           BRANCH: release-please--branches--main--components--awesome-emulator-cli
           GH_TOKEN: ${{ secrets.RELEASE_PLEASE_TOKEN }}
         run: |
-          pr_number="$(gh pr list --state open --base main --head "$GITHUB_REPOSITORY_OWNER:$BRANCH" --json number --jq '.[0].number // empty')"
-          if [ -z "$pr_number" ]; then
+          pr_selector="$(gh pr list --state open --base main --head "$BRANCH" --json number --jq '.[0].number // empty')"
+          if [ -z "$pr_selector" ]; then
             echo "No open Release Please PR found."
             exit 0
           fi
 
-          PR_NUMBER="$pr_number" REPOSITORY="$GITHUB_REPOSITORY" \
+          PR_SELECTOR="$pr_selector" REPOSITORY="$GITHUB_REPOSITORY" \
             bash .github/scripts/request-emulator-pr-auto-merge.sh
