@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.15](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.14...v0.7.15) (2026-12-13)
+
+
+### Maintenance
+
+* **deps-dev:** bump @babel/parser from 8.1.5 to 8.1.6 in the all-npm group ([#157](https://github.com/c19yamamoto/awesome-emulator-cli/issues/157)) ([0d57cae](https://github.com/c19yamamoto/awesome-emulator-cli/commit/0d57caec56aabdcc09946146f072afe683e4da87))
+* **deps:** bump @aws-sdk/client-sts from 3.1184.0 to 3.1188.0 in /examples/sdk-smoke/javascript in the all-sdk-smoke-npm group ([#159](https://github.com/c19yamamoto/awesome-emulator-cli/issues/159)) ([4c996b9](https://github.com/c19yamamoto/awesome-emulator-cli/commit/4c996b9af02ffc21766c3f0514f5a2d39838bce6))
+* **deps:** bump aws-sdk-sts from 1.130.0 to 1.131.0 in /examples/sdk-smoke/rust in the all-sdk-smoke-cargo group ([#156](https://github.com/c19yamamoto/awesome-emulator-cli/issues/156)) ([6491933](https://github.com/c19yamamoto/awesome-emulator-cli/commit/6491933511fa5168a19d135f931faf5db7d223e8))
+* **deps:** bump boto3 from 1.44.18 to 1.44.22 in /examples/sdk-smoke/python in the all-sdk-smoke-pip group ([#158](https://github.com/c19yamamoto/awesome-emulator-cli/issues/158)) ([2fc937b](https://github.com/c19yamamoto/awesome-emulator-cli/commit/2fc937b761ac67a4e61ac10c4d86ab594695189a))
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.2 in the all-github-actions group ([#160](https://github.com/c19yamamoto/awesome-emulator-cli/issues/160)) ([073187b](https://github.com/c19yamamoto/awesome-emulator-cli/commit/073187bec7dc86c1da79e35bd95be26b7d03bdc0))
+* **deps:** bump software.amazon.awssdk:bom from 2.59.16 to 2.60.3 in /examples/sdk-smoke/java in the all-sdk-smoke-maven group ([#155](https://github.com/c19yamamoto/awesome-emulator-cli/issues/155)) ([5dc7766](https://github.com/c19yamamoto/awesome-emulator-cli/commit/5dc7766a623568a88304e9c9dd2f22ab67f8c1dd))
+* **deps:** bump the all-sdk-smoke-gomod group in /examples/sdk-smoke/go with 2 updates ([#162](https://github.com/c19yamamoto/awesome-emulator-cli/issues/162)) ([9243dca](https://github.com/c19yamamoto/awesome-emulator-cli/commit/9243dca4ffe24b561ea9218a6da6302f6097d3c3))
+* **deps:** bump the all-sdk-smoke-nuget group with 1 update ([#161](https://github.com/c19yamamoto/awesome-emulator-cli/issues/161)) ([29d9460](https://github.com/c19yamamoto/awesome-emulator-cli/commit/29d9460eb648462aecf1f6d9b72e6c4c4b0ff6f8))
+* **emulator-version:** update AWS Emulator to v1.0.1217 ([#164](https://github.com/c19yamamoto/awesome-emulator-cli/issues/164)) ([1282be8](https://github.com/c19yamamoto/awesome-emulator-cli/commit/1282be86eedf9a43b06c957df1bec35d1ad89abd))
+
 ## [0.7.14](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.13...v0.7.14) (2026-12-12)
 
 
