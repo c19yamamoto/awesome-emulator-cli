@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.23](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.22...v0.7.23) (2026-12-20)
+
+
+### Maintenance
+
+* **deps-dev:** bump the all-npm group with 3 updates ([#183](https://github.com/c19yamamoto/awesome-emulator-cli/issues/183)) ([a5c34a8](https://github.com/c19yamamoto/awesome-emulator-cli/commit/a5c34a834068e84476ea636d9951c98dddfdfad7))
+* **deps:** bump @aws-sdk/client-sts from 3.1188.0 to 3.1192.0 in /examples/sdk-smoke/javascript in the all-sdk-smoke-npm group ([#181](https://github.com/c19yamamoto/awesome-emulator-cli/issues/181)) ([177abd2](https://github.com/c19yamamoto/awesome-emulator-cli/commit/177abd2dfc497201f3046688bc12ddebf024f802))
+* **deps:** bump boto3 from 1.44.22 to 1.45.2 in /examples/sdk-smoke/python in the all-sdk-smoke-pip group ([#182](https://github.com/c19yamamoto/awesome-emulator-cli/issues/182)) ([44e0a38](https://github.com/c19yamamoto/awesome-emulator-cli/commit/44e0a386d60bce53a9d1b064b89aab21e1c7dbe7))
+* **deps:** bump software.amazon.awssdk:bom from 2.60.3 to 2.61.2 in /examples/sdk-smoke/java in the all-sdk-smoke-maven group ([#179](https://github.com/c19yamamoto/awesome-emulator-cli/issues/179)) ([d913a94](https://github.com/c19yamamoto/awesome-emulator-cli/commit/d913a94320b95c15da9cc6e67a320a57c0f1b2a6))
+* **deps:** bump the all-github-actions group with 2 updates ([#185](https://github.com/c19yamamoto/awesome-emulator-cli/issues/185)) ([b6a0325](https://github.com/c19yamamoto/awesome-emulator-cli/commit/b6a0325001b3ad598f3f28160e86aea410aaf82a))
+* **deps:** bump the all-sdk-smoke-gomod group in /examples/sdk-smoke/go with 2 updates ([#186](https://github.com/c19yamamoto/awesome-emulator-cli/issues/186)) ([22acb5c](https://github.com/c19yamamoto/awesome-emulator-cli/commit/22acb5c467a9d0589e229093d26e98c71c49f1af))
+* **deps:** bump the all-sdk-smoke-nuget group with 1 update ([#184](https://github.com/c19yamamoto/awesome-emulator-cli/issues/184)) ([69ab6a6](https://github.com/c19yamamoto/awesome-emulator-cli/commit/69ab6a6c21818bc1bcd10a8bbb0c226556e25764))
+* **deps:** bump tokio from 1.54.1 to 1.54.2 in /examples/sdk-smoke/rust in the all-sdk-smoke-cargo group ([#180](https://github.com/c19yamamoto/awesome-emulator-cli/issues/180)) ([02c5830](https://github.com/c19yamamoto/awesome-emulator-cli/commit/02c583004e41b3c8ccff0663d47be6ed7c5f4444))
+
 ## [0.7.22](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.21...v0.7.22) (2026-12-19)
 
 
