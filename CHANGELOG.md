@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.25](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.24...v0.7.25) (2026-12-21)
+
+
+### Maintenance
+
+* **emulator-version:** update AWS Emulator to v1.0.1345 ([#190](https://github.com/c19yamamoto/awesome-emulator-cli/issues/190)) ([362abb9](https://github.com/c19yamamoto/awesome-emulator-cli/commit/362abb9ed96a51868e0ca7b196f0171dcb38de4b))
+
 ## [0.7.24](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.23...v0.7.24) (2026-12-20)
 
 
