@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.29](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.28...v0.7.29) (2026-12-28)
+
+
+### Maintenance
+
+* **deps-dev:** bump the all-npm group with 3 updates ([#204](https://github.com/c19yamamoto/awesome-emulator-cli/issues/204)) ([87a8222](https://github.com/c19yamamoto/awesome-emulator-cli/commit/87a82227deb200e5d31d433b83d0b30f2ad69718))
+* **deps:** bump @aws-sdk/client-sts from 3.1192.0 to 3.1197.0 in /examples/sdk-smoke/javascript in the all-sdk-smoke-npm group ([#202](https://github.com/c19yamamoto/awesome-emulator-cli/issues/202)) ([7d271d1](https://github.com/c19yamamoto/awesome-emulator-cli/commit/7d271d1c18c74372a54e3e4fa8f6f6911010c86a))
+* **deps:** bump boto3 from 1.45.2 to 1.45.8 in /examples/sdk-smoke/python in the all-sdk-smoke-pip group ([#203](https://github.com/c19yamamoto/awesome-emulator-cli/issues/203)) ([90c1241](https://github.com/c19yamamoto/awesome-emulator-cli/commit/90c1241f188fbb4e580323812377a0f4646b7bc7))
+* **deps:** bump googleapis/release-please-action from 5.0.3 to 5.0.4 in the all-github-actions group ([#205](https://github.com/c19yamamoto/awesome-emulator-cli/issues/205)) ([80cbeca](https://github.com/c19yamamoto/awesome-emulator-cli/commit/80cbeca89760920ccb406f628c46de210d55100e))
+* **deps:** bump software.amazon.awssdk:bom from 2.61.2 to 2.61.7 in /examples/sdk-smoke/java in the all-sdk-smoke-maven group ([#201](https://github.com/c19yamamoto/awesome-emulator-cli/issues/201)) ([5f3f278](https://github.com/c19yamamoto/awesome-emulator-cli/commit/5f3f278b9b789bdc43862b5753a2d0dbc55883dd))
+* **deps:** bump the all-sdk-smoke-gomod group in /examples/sdk-smoke/go with 2 updates ([#206](https://github.com/c19yamamoto/awesome-emulator-cli/issues/206)) ([717921f](https://github.com/c19yamamoto/awesome-emulator-cli/commit/717921f3cfef80a48d01550bdbf2e807a57f7d8b))
+* **deps:** bump tokio from 1.54.2 to 1.55.0 in /examples/sdk-smoke/rust in the all-sdk-smoke-cargo group ([#200](https://github.com/c19yamamoto/awesome-emulator-cli/issues/200)) ([ed7638c](https://github.com/c19yamamoto/awesome-emulator-cli/commit/ed7638c4dd3742ab22b04341dc25c785748cbff0))
+* **emulator-version:** update AWS Emulator to v1.0.1414 ([#208](https://github.com/c19yamamoto/awesome-emulator-cli/issues/208)) ([3e0e949](https://github.com/c19yamamoto/awesome-emulator-cli/commit/3e0e949782bb2f4a16483387c899399c70868867))
+
 ## [0.7.28](https://github.com/c19yamamoto/awesome-emulator-cli/compare/v0.7.27...v0.7.28) (2026-12-26)
 
 
